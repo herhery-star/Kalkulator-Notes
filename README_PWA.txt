@@ -57,3 +57,6 @@ Pembaruan Clear All (v7):
 - Catatan teks (Notes) dan daftar catatan yang telah disimpan tidak ikut dihapus.
 - Tombol × pada setiap baris tetap tersedia untuk menghapus satu perhitungan saja.
 - Cache service worker dinaikkan ke kalkulator-notes-shell-v7.
+
+
+Pembaruan versi v8: keypad kini menyediakan tombol kurung buka ( dan kurung tutup ). Ekspresi dengan tanda kurung dihitung memakai prioritas operasi matematika standar; kurung yang belum berpasangan atau ekspresi belum lengkap tidak disimpan sebagai hasil.

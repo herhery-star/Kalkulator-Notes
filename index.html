@@ -16,7 +16,7 @@
 :root{--bg:#111923;--panel:#1b2633;--display:#0c141d;--text:#f3f6fa;--muted:#9eacba;--orange:#ff8b24;--orange2:#ffad55;--blue:#45a8ff;--green:#30c68a;--key:#293746;--danger:#e95656}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111923,#172536 70%,#202e3b);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:18px}
 .app{width:min(100%,580px);display:flex;flex-direction:column;gap:14px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:1.25rem;letter-spacing:.3px}.brand span{color:var(--orange)}.tag{font-size:.75rem;color:var(--muted)}
-.display{background:var(--display);border:1px solid #304252;border-radius:22px;padding:18px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 25px #0003}.expr{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:850;color:#d2deea;min-height:48px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;word-break:normal;text-align:right;line-height:1.15}.expr::-webkit-scrollbar{display:none}.result{font-size:clamp(3.4rem,13vw,5.6rem);font-weight:900;letter-spacing:-2px;text-align:right;line-height:1.02;word-break:break-all}.result.small{font-size:clamp(2.8rem,10vw,4rem)}.modebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{border:0;border-radius:14px;padding:13px 10px;font-size:1rem;font-weight:750;background:#263646;color:#dce7f0;cursor:pointer}.mode.active{background:var(--orange);color:#17202b;box-shadow:0 4px 15px #ff8b2440}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{border:0;border-radius:17px;min-height:76px;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;background:var(--key);color:#f4f7fb;cursor:pointer;box-shadow:0 3px 0 #111b24;transition:transform .08s,filter .1s}.key:active{transform:translateY(2px);filter:brightness(1.15)}.key.orange{background:var(--orange);color:#19232d}.key.soft{background:#344b60}.key.equals{background:var(--green);color:#12251e}.key.wide{grid-column:span 2}.notearea{display:none;min-height:270px;background:#15212d;border:1px solid #33485a;border-radius:20px;padding:15px}.notearea.show{display:flex;flex-direction:column;gap:10px}.notearea label{font-size:.9rem;font-weight:700;color:#cad8e5}.notearea textarea{width:100%;flex:1;min-height:205px;resize:vertical;background:#0d1720;border:1px solid #304253;border-radius:13px;padding:14px;color:#fff;font:1.05rem/1.55 inherit;outline:none}.notearea textarea:focus{border-color:var(--orange)}.sharebox{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.share{border:0;border-radius:14px;padding:13px 8px;font-size:.94rem;font-weight:750;cursor:pointer;color:#10202c;background:#dce8f3}.share.whatsapp{background:#25d366;color:#08271a}.share.email{background:#6cb6ff;color:#10253b}.share.copy{background:#ffd166;color:#392c06}.footer{text-align:center;color:#8293a3;font-size:.76rem;padding:4px}.savebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.savebtn,.deleteall{border:0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:.95rem;cursor:pointer}.savebtn{background:#ff8b24;color:#17202b}.deleteall{background:#5a2b34;color:#ffe5e8}.savedpanel{background:#172432;border:1px solid #304455;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.savedhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.savedhead h3{margin:0;font-size:1.05rem}.savedlist{display:flex;flex-direction:column;gap:9px}.saveditem{background:#0e1822;border:1px solid #304252;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}.saveditemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.savedvalue{font-weight:800;font-size:1.15rem;color:#ffb15c}.savedmeta{font-size:.76rem;color:#8fa2b4}.savedpreview{color:#cbd8e4;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.savedactions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.savedactions button{border:0;border-radius:9px;padding:9px 6px;font-weight:700;background:#2a3d50;color:#eaf1f7;cursor:pointer}.savedactions .del{background:#5a2b34;color:#ffe5e8}.empty{text-align:center;color:#92a3b3;padding:12px;font-size:.9rem}
+.display{background:var(--display);border:1px solid #304252;border-radius:22px;padding:18px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 25px #0003}.expr{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:850;color:#d2deea;min-height:48px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;word-break:normal;text-align:right;line-height:1.15}.expr::-webkit-scrollbar{display:none}.result{font-size:clamp(3.4rem,13vw,5.6rem);font-weight:900;letter-spacing:-2px;text-align:right;line-height:1.02;word-break:break-all}.result.small{font-size:clamp(2.8rem,10vw,4rem)}.modebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{border:0;border-radius:14px;padding:13px 10px;font-size:1rem;font-weight:750;background:#263646;color:#dce7f0;cursor:pointer}.mode.active{background:var(--orange);color:#17202b;box-shadow:0 4px 15px #ff8b2440}.keypad{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}.key{grid-column:span 3;border:0;border-radius:17px;min-height:76px;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;background:var(--key);color:#f4f7fb;cursor:pointer;box-shadow:0 3px 0 #111b24;transition:transform .08s,filter .1s}.key:active{transform:translateY(2px);filter:brightness(1.15)}.key.orange{background:var(--orange);color:#19232d}.key.soft{background:#344b60}.key.equals{background:var(--green);color:#12251e}.key.wide{grid-column:span 6}.key.utility{grid-column:span 2;font-size:clamp(1.05rem,4vw,1.55rem);border-radius:12px}.notearea{display:none;min-height:270px;background:#15212d;border:1px solid #33485a;border-radius:20px;padding:15px}.notearea.show{display:flex;flex-direction:column;gap:10px}.notearea label{font-size:.9rem;font-weight:700;color:#cad8e5}.notearea textarea{width:100%;flex:1;min-height:205px;resize:vertical;background:#0d1720;border:1px solid #304253;border-radius:13px;padding:14px;color:#fff;font:1.05rem/1.55 inherit;outline:none}.notearea textarea:focus{border-color:var(--orange)}.sharebox{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.share{border:0;border-radius:14px;padding:13px 8px;font-size:.94rem;font-weight:750;cursor:pointer;color:#10202c;background:#dce8f3}.share.whatsapp{background:#25d366;color:#08271a}.share.email{background:#6cb6ff;color:#10253b}.share.copy{background:#ffd166;color:#392c06}.footer{text-align:center;color:#8293a3;font-size:.76rem;padding:4px}.savebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.savebtn,.deleteall{border:0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:.95rem;cursor:pointer}.savebtn{background:#ff8b24;color:#17202b}.deleteall{background:#5a2b34;color:#ffe5e8}.savedpanel{background:#172432;border:1px solid #304455;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.savedhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.savedhead h3{margin:0;font-size:1.05rem}.savedlist{display:flex;flex-direction:column;gap:9px}.saveditem{background:#0e1822;border:1px solid #304252;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}.saveditemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.savedvalue{font-weight:800;font-size:1.15rem;color:#ffb15c}.savedmeta{font-size:.76rem;color:#8fa2b4}.savedpreview{color:#cbd8e4;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.savedactions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.savedactions button{border:0;border-radius:9px;padding:9px 6px;font-weight:700;background:#2a3d50;color:#eaf1f7;cursor:pointer}.savedactions .del{background:#5a2b34;color:#ffe5e8}.empty{text-align:center;color:#92a3b3;padding:12px;font-size:.9rem}
 .calcSheet{display:flex;flex-direction:column;gap:9px}.countGroup{display:flex;flex-direction:column;gap:6px}.countGroupHead{display:flex;align-items:center;gap:8px;padding:2px 3px 0;color:#91a2b2;font-size:.67rem;font-weight:850;letter-spacing:.1em;line-height:1}.countGroupHead:after{content:"";height:1px;flex:1;background:#304252}.countPlaceholder{padding:4px 3px 6px;color:#718395;font-size:.78rem;font-style:italic}.calcrow{background:#14212d;border:1px solid #304252;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}.calcrow>div:first-child{flex:1;min-width:0}.calcrow.active{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}.calcrow .num{color:var(--muted);font-size:.8rem}.calcrow .line{display:block;max-width:100%;font-weight:750;font-size:1.05rem;line-height:1.15;white-space:nowrap;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;word-break:normal;scrollbar-width:none}.calcrow .line::-webkit-scrollbar{display:none}.calcrow .delrow{flex:0 0 auto;border:0;background:#5a2b34;color:#ffe5e8;border-radius:8px;padding:6px 9px;cursor:pointer}.extras{display:none;flex-direction:column;gap:12px}.extras.show{display:flex}.notearea.show{display:flex;flex-direction:column;gap:10px}.mode{min-height:48px}.mode.active{background:var(--orange);color:#17202b}.editbadge{font-size:.78rem;color:var(--orange);font-weight:700;margin-top:4px}.calcSheet:empty{display:none}@media(max-width:420px){body{padding:8px}.key{min-height:72px;border-radius:14px;font-size:clamp(1.85rem,8vw,2.65rem);font-weight:950}.display{min-height:155px;padding:14px 12px}.expr{font-size:clamp(1.75rem,7.5vw,2.35rem);font-weight:900;min-height:48px}.result{font-size:clamp(3.8rem,15vw,5.7rem);font-weight:950;letter-spacing:-2px;line-height:1}.result.small{font-size:clamp(3rem,11vw,4rem)}.app{gap:11px}.share{font-size:.82rem}}
 
 /* Mobile-first full-screen layout: large display, scrollable count sheet, keypad anchored to bottom. */
@@ -81,7 +81,7 @@ body{min-height:100%;}
 <section class="display"><div id="expr" class="expr">&nbsp;</div><div id="result" class="result">0</div></section>
 <div class="modebar"><button id="countBtn" class="mode active">+Count</button><button id="moreBtn" class="mode">⋯ Fitur</button></div><section id="calcSheet" class="calcSheet"></section>
 <div id="keypad" class="keypad">
-<button class="key soft" data-action="clear">C</button><button class="key soft" data-action="back">⌫</button><button class="key orange" data-action="percent">%</button><button class="key orange" data-action="op" data-value="÷">÷</button>
+<button class="key soft utility" data-action="clear">C</button><button class="key soft utility" data-action="back">⌫</button><button class="key orange utility" data-action="percent">%</button><button class="key soft utility" data-action="paren" data-value="(">(</button><button class="key soft utility" data-action="paren" data-value=")">)</button><button class="key orange utility" data-action="op" data-value="÷">÷</button>
 <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key orange" data-action="op" data-value="×">×</button>
 <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key orange" data-action="op" data-value="−">−</button>
 <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key orange" data-action="op" data-value="+">+</button>
@@ -105,22 +105,48 @@ function evaluateExpression(source){
     const c=s[i];
     if(/[0-9.]/.test(c)){
       const m=s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
-      if(!m)return null;const n=Number(m[0]);if(!Number.isFinite(n))return null;tokens.push({type:'num',value:n});i+=m[0].length;continue;
+      if(!m)return null;
+      const n=Number(m[0]);if(!Number.isFinite(n))return null;
+      tokens.push({type:'num',value:n});i+=m[0].length;continue;
     }
+    if(c==='('||c===')'){tokens.push({type:'paren',value:c});i++;continue;}
     if(['+','−','-','×','÷','*','/','%'].includes(c)){tokens.push({type:'op',value:c});i++;continue;}
     return null;
   }
   let pos=0;
   function factor(){
     let sign=1;
-    while(tokens[pos]?.type==='op'&&(tokens[pos].value==='+'||tokens[pos].value==='−'||tokens[pos].value==='-')){if(tokens[pos].value!==' +')sign*=tokens[pos].value==='+'?1:-1;pos++;}
-    const t=tokens[pos++];if(!t||t.type!=='num')throw new Error('number expected');
-    let v=sign*t.value;
+    while(tokens[pos]?.type==='op'&&['+','−','-'].includes(tokens[pos].value)){
+      sign*=tokens[pos].value==='+'?1:-1;
+      pos++;
+    }
+    const t=tokens[pos];
+    let v;
+    if(t?.type==='num'){
+      pos++;v=t.value;
+    }else if(t?.type==='paren'&&t.value==='('){
+      pos++;v=expression();
+      if(tokens[pos]?.type!=='paren'||tokens[pos].value!==')')throw new Error('closing parenthesis expected');
+      pos++;
+    }else throw new Error('number or opening parenthesis expected');
     while(tokens[pos]?.type==='op'&&tokens[pos].value==='%'){v/=100;pos++;}
+    return sign*v;
+  }
+  function term(){
+    let v=factor();
+    while(tokens[pos]?.type==='op'&&['×','÷','*','/'].includes(tokens[pos].value)){
+      const op=tokens[pos++].value,b=factor();
+      v=(op==='×'||op==='*')?v*b:(b===0?NaN:v/b);
+    }
     return v;
   }
-  function term(){let v=factor();while(tokens[pos]?.type==='op'&&['×','÷','*','/'].includes(tokens[pos].value)){const op=tokens[pos++].value,b=factor();v=(op==='×'||op==='*')?v*b:(b===0?NaN:v/b);}return v;}
-  function expression(){let v=term();while(tokens[pos]?.type==='op'&&['+','−','-'].includes(tokens[pos].value)){const op=tokens[pos++].value,b=term();v=(op==='+')?v+b:v-b;}return v;}
+  function expression(){
+    let v=term();
+    while(tokens[pos]?.type==='op'&&['+','−','-'].includes(tokens[pos].value)){
+      const op=tokens[pos++].value,b=term();v=op==='+'?v+b:v-b;
+    }
+    return v;
+  }
   try{const value=expression();if(pos!==tokens.length||!Number.isFinite(value))return null;return value;}catch{return null;}
 }
 function evaluatePartial(source){let s=String(source||'').trim();if(!s)return null;if(isOperator(s.slice(-1)))s=s.slice(0,-1);return evaluateExpression(s);}
@@ -203,6 +229,26 @@ function percent(){
   const last=inputExpr.slice(-1);if(isOperator(last)||last==='%')return;
   inputExpr+='%';render();
 }
+function parenthesis(value){
+  if(value==='('){
+    if(afterEquals){
+      if(!Number.isFinite(lastResult))return;
+      inputExpr=numericString(lastResult)+'×(';
+      afterEquals=false;lastResult=null;editingIndex=null;render();return;
+    }
+    const last=inputExpr.slice(-1);
+    if(inputExpr&&( /[0-9)]/.test(last)||last==='%'))inputExpr+='×(';
+    else if(!inputExpr||isOperator(last)||last==='(')inputExpr+='(';
+    else return;
+  }else if(value===')'){
+    const opens=(inputExpr.match(/\(/g)||[]).length;
+    const closes=(inputExpr.match(/\)/g)||[]).length;
+    const last=inputExpr.slice(-1);
+    if(opens<=closes||!inputExpr||isOperator(last)||last==='(')return;
+    inputExpr+=')';
+  }
+  render();
+}
 function back(){
   if(afterEquals){inputExpr=numericString(lastResult??0);afterEquals=false;lastResult=null;editingIndex=null;}
   if(inputExpr)inputExpr=inputExpr.slice(0,-1);
@@ -234,7 +280,7 @@ function calculate(){
   // The next operator uses lastResult as the first number of the next expression.
   lastResult=value;afterEquals=true;currentGroup=group;render();
 }
-keypad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,v=b.dataset.value;if(a==='clear')clear();else if(a==='back')back();else if(a==='percent')percent();else if(a==='op')op(v);else if(a==='equals')calculate();else if(v!==undefined)inputNum(v);});
+keypad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,v=b.dataset.value;if(a==='clear')clear();else if(a==='back')back();else if(a==='percent')percent();else if(a==='paren')parenthesis(v);else if(a==='op')op(v);else if(a==='equals')calculate();else if(v!==undefined)inputNum(v);});
 countBtn.onclick=()=>{editingIndex=null;currentGroup=rows.length?Math.max(currentGroup,maxGroup())+1:1;inputExpr='';lastResult=null;afterEquals=false;render();countBtn.classList.add('active');};
 moreBtn.onclick=()=>{extrasOpen=!extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);};
 document.getElementById('closeExtras').onclick=()=>{extrasOpen=false;extras.classList.remove('show');moreBtn.classList.remove('active');};
@@ -249,7 +295,7 @@ function shareText(){const selected=rowsForShare();let text='Perhitungan:'+(sele
 document.getElementById('shareWA').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
 document.getElementById('shareEmail').onclick=()=>location.href='mailto:?subject='+encodeURIComponent('Perhitungan')+'&body='+encodeURIComponent(shareText());
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());alert('Teks berhasil disalin');}catch{prompt('Salin teks berikut:',shareText());}};
-window.addEventListener('keydown',e=>{if(document.activeElement===note)return;const k=e.key;if(/[0-9]/.test(k))inputNum(k);else if(k==='.')inputNum('.');else if(k==='+')op('+');else if(k==='-')op('−');else if(k==='*')op('×');else if(k==='/'){e.preventDefault();op('÷');}else if(k==='Enter'||k==='=')calculate();else if(k==='Backspace')back();else if(k==='Escape')clear();else if(k==='%')percent();});
+window.addEventListener('keydown',e=>{if(document.activeElement===note)return;const k=e.key;if(/[0-9]/.test(k))inputNum(k);else if(k==='.')inputNum('.');else if(k==='+')op('+');else if(k==='-')op('−');else if(k==='*')op('×');else if(k==='/'){e.preventDefault();op('÷');}else if(k==='Enter'||k==='=')calculate();else if(k==='Backspace')back();else if(k==='Escape')clear();else if(k==='%')percent();else if(k==='('||k===')')parenthesis(k);});
 const STORAGE_KEY='kalkulatorNotesSaved_v2',DRAFT_KEY='kalkulatorNotesDraft_v4',LEGACY_DRAFT_KEY='kalkulatorNotesDraft_v2',savedList=document.getElementById('savedList');
 function getSaved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return [];}}
 function persistSaved(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));renderSaved();}
