@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Kalkulator Notes",
+  "short_name": "Kalk Notes",
+  "description": "Kalkulator sederhana untuk membuat perhitungan, menambahkan catatan, menyimpan sementara, dan membagikan hasil.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111923",
+  "theme_color": "#FF8B24",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
