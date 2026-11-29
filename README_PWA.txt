@@ -4,7 +4,7 @@ Paket PWA untuk aplikasi Kalkulator Notes.
 
 ## Isi folder
 
-- `index.html` — aplikasi Kalkulator Notes versi multi-perhitungan, edit, notes, share, penyimpanan sementara, format persen (%) dan desimal, serta tata letak layar ponsel yang menahan keypad di bagian bawah dan membuat daftar perhitungan dapat digulir.
+- `index.html` — aplikasi Kalkulator Notes versi multi-perhitungan, edit, notes, share, penyimpanan sementara, format persen (%) dan desimal, serta tata letak layar ponsel yang menahan keypad di bagian bawah, membuat daftar perhitungan dapat digulir, dan mengelompokkan histori dengan tombol +Count.
 - `manifest.webmanifest` — identitas dan pengaturan instalasi PWA.
 - `sw.js` — service worker untuk cache aplikasi dan penggunaan offline setelah kunjungan pertama.
 - `icons/` — ikon aplikasi orange, hitam, dan putih untuk Android, browser, serta iOS.
@@ -25,4 +25,10 @@ Buka aplikasi sekali saat online dan tunggu service worker terpasang. Setelah it
 
 - PWA membutuhkan HTTPS (atau `localhost` untuk pengujian lokal). Membuka file HTML langsung (`file://`) tidak mengaktifkan service worker.
 - Data catatan tersimpan secara lokal pada browser/perangkat yang sama, bukan tersinkron otomatis antarperangkat.
-- Cache aplikasi telah dinaikkan ke `kalkulator-notes-shell-v3` agar versi tata letak terbaru diambil saat service worker diperbarui.
+- Cache aplikasi telah dinaikkan ke `kalkulator-notes-shell-v4` agar versi tata letak terbaru diambil saat service worker diperbarui.
+
+Pembaruan MultiCount:
+- Tombol '=' menyelesaikan satu baris perhitungan dan menyimpan histori; perhitungan berikutnya berlanjut sebagai baris berikutnya dalam Count yang sama.
+- Tombol '+Count' memulai kelompok perhitungan baru yang terpisah.
+- Setiap ekspresi ditampilkan tetap satu baris; bila terlalu panjang, geser horizontal pada baris tersebut untuk melihat bagian lainnya.
+- Teks yang dibagikan memisahkan kelompok Count dengan satu baris kosong.
