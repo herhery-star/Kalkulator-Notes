@@ -18,6 +18,63 @@
 .app{width:min(100%,580px);display:flex;flex-direction:column;gap:14px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:1.25rem;letter-spacing:.3px}.brand span{color:var(--orange)}.tag{font-size:.75rem;color:var(--muted)}
 .display{background:var(--display);border:1px solid #304252;border-radius:22px;padding:18px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 25px #0003}.expr{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:850;color:#d2deea;min-height:48px;word-break:break-word;text-align:right;line-height:1.15}.result{font-size:clamp(3.4rem,13vw,5.6rem);font-weight:900;letter-spacing:-2px;text-align:right;line-height:1.02;word-break:break-all}.result.small{font-size:clamp(2.8rem,10vw,4rem)}.modebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{border:0;border-radius:14px;padding:13px 10px;font-size:1rem;font-weight:750;background:#263646;color:#dce7f0;cursor:pointer}.mode.active{background:var(--orange);color:#17202b;box-shadow:0 4px 15px #ff8b2440}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{border:0;border-radius:17px;min-height:76px;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;background:var(--key);color:#f4f7fb;cursor:pointer;box-shadow:0 3px 0 #111b24;transition:transform .08s,filter .1s}.key:active{transform:translateY(2px);filter:brightness(1.15)}.key.orange{background:var(--orange);color:#19232d}.key.soft{background:#344b60}.key.equals{background:var(--green);color:#12251e}.key.wide{grid-column:span 2}.notearea{display:none;min-height:270px;background:#15212d;border:1px solid #33485a;border-radius:20px;padding:15px}.notearea.show{display:flex;flex-direction:column;gap:10px}.notearea label{font-size:.9rem;font-weight:700;color:#cad8e5}.notearea textarea{width:100%;flex:1;min-height:205px;resize:vertical;background:#0d1720;border:1px solid #304253;border-radius:13px;padding:14px;color:#fff;font:1.05rem/1.55 inherit;outline:none}.notearea textarea:focus{border-color:var(--orange)}.sharebox{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.share{border:0;border-radius:14px;padding:13px 8px;font-size:.94rem;font-weight:750;cursor:pointer;color:#10202c;background:#dce8f3}.share.whatsapp{background:#25d366;color:#08271a}.share.email{background:#6cb6ff;color:#10253b}.share.copy{background:#ffd166;color:#392c06}.footer{text-align:center;color:#8293a3;font-size:.76rem;padding:4px}.savebar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.savebtn,.deleteall{border:0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:.95rem;cursor:pointer}.savebtn{background:#ff8b24;color:#17202b}.deleteall{background:#5a2b34;color:#ffe5e8}.savedpanel{background:#172432;border:1px solid #304455;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.savedhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.savedhead h3{margin:0;font-size:1.05rem}.savedlist{display:flex;flex-direction:column;gap:9px}.saveditem{background:#0e1822;border:1px solid #304252;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}.saveditemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.savedvalue{font-weight:800;font-size:1.15rem;color:#ffb15c}.savedmeta{font-size:.76rem;color:#8fa2b4}.savedpreview{color:#cbd8e4;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.savedactions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.savedactions button{border:0;border-radius:9px;padding:9px 6px;font-weight:700;background:#2a3d50;color:#eaf1f7;cursor:pointer}.savedactions .del{background:#5a2b34;color:#ffe5e8}.empty{text-align:center;color:#92a3b3;padding:12px;font-size:.9rem}
 .calcSheet{display:flex;flex-direction:column;gap:7px}.calcrow{background:#14212d;border:1px solid #304252;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}.calcrow.active{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}.calcrow .num{color:var(--muted);font-size:.8rem}.calcrow .line{font-weight:750;font-size:1.05rem;overflow-wrap:anywhere}.calcrow .delrow{border:0;background:#5a2b34;color:#ffe5e8;border-radius:8px;padding:6px 9px;cursor:pointer}.extras{display:none;flex-direction:column;gap:12px}.extras.show{display:flex}.notearea.show{display:flex;flex-direction:column;gap:10px}.mode{min-height:48px}.mode.active{background:var(--orange);color:#17202b}.editbadge{font-size:.78rem;color:var(--orange);font-weight:700;margin-top:4px}.calcSheet:empty{display:none}@media(max-width:420px){body{padding:8px}.key{min-height:72px;border-radius:14px;font-size:clamp(1.85rem,8vw,2.65rem);font-weight:950}.display{min-height:155px;padding:14px 12px}.expr{font-size:clamp(1.75rem,7.5vw,2.35rem);font-weight:900;min-height:48px}.result{font-size:clamp(3.8rem,15vw,5.7rem);font-weight:950;letter-spacing:-2px;line-height:1}.result.small{font-size:clamp(3rem,11vw,4rem)}.app{gap:11px}.share{font-size:.82rem}}
+
+/* Mobile-first full-screen layout: large display, scrollable count sheet, keypad anchored to bottom. */
+html{height:100%;}
+body{min-height:100%;}
+.app{position:relative;}
+.calcSheet{flex:0 1 auto;min-height:0;max-height:clamp(64px,20dvh,160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#52677b transparent;padding-right:2px;}
+.calcrow{flex:0 0 auto;}
+
+@media(max-width:600px){
+  html,body{height:100%;overflow:hidden;}
+  body{min-height:100dvh;height:100dvh;padding: max(6px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom));}
+  .app{width:min(100%,580px);height:100%;min-height:0;max-height:100%;gap:clamp(6px,1.05dvh,10px);overflow:hidden;}
+  .top{flex:0 0 auto;min-height:24px;}
+  .brand{font-size:1.05rem;}
+  .tag{font-size:.68rem;}
+  .display{flex:1 1 0;min-height:126px;max-height:none;padding:clamp(12px,2dvh,20px) clamp(12px,3vw,20px);}
+  .expr{font-size:clamp(1.65rem,7vw,2.55rem);min-height:0;line-height:1.12;}
+  .result{font-size:clamp(4rem,16vw,6.8rem);line-height:.98;letter-spacing:-.045em;}
+  .result.small{font-size:clamp(3rem,12vw,4.7rem);}
+  .modebar{flex:0 0 auto;gap:8px;}
+  .mode{min-height:44px;padding:9px 8px;font-size:.95rem;border-radius:12px;}
+  .calcSheet{flex:0 1 auto;min-height:0;max-height:clamp(64px,19dvh,150px);gap:6px;}
+  .calcrow{padding:8px 10px;border-radius:11px;}
+  .calcrow .num{font-size:.72rem;}
+  .calcrow .line{font-size:1rem;line-height:1.12;}
+  .calcrow .delrow{min-width:42px;min-height:40px;font-size:1.2rem;}
+  .keypad{flex:0 0 auto;gap:clamp(6px,1.1dvh,9px);padding-bottom:0;}
+  .key{min-height:clamp(48px,7.8dvh,68px);font-size:clamp(1.9rem,8vw,2.8rem);border-radius:14px;}
+  .footer{display:none;}
+  /* The optional feature area floats above the calculator instead of pushing the keypad off-screen. */
+  .extras.show{display:flex;position:fixed;z-index:50;inset:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));max-width:580px;margin:auto;padding:12px;background:#172432;border:1px solid #405568;border-radius:20px;box-shadow:0 18px 55px #000b;overflow-y:auto;overscroll-behavior:contain;}
+  .extras.show .notearea{min-height:190px;}
+  .extras.show .notearea textarea{min-height:130px;}
+  .extrasClose{display:flex;align-self:flex-end;align-items:center;justify-content:center;border:0;border-radius:10px;background:#2a3d50;color:#fff;font-weight:800;font-size:.95rem;padding:9px 13px;min-height:40px;}
+}
+@media(max-height:700px) and (max-width:600px){
+  body{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom));}
+  .app{gap:5px;}
+  .display{min-height:108px;padding:9px 12px;}
+  .result{font-size:clamp(3.4rem,14vw,5.5rem);}
+  .mode{min-height:40px;padding:7px 8px;}
+  .calcSheet{max-height:clamp(52px,15dvh,105px);}
+  .keypad{gap:5px;}
+  .key{min-height:clamp(42px,7dvh,54px);border-radius:11px;}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  body{padding:4px 8px;}
+  .app{gap:4px;}
+  .display{min-height:84px;}
+  .result{font-size:clamp(2.5rem,9vh,4rem);}
+  .expr{font-size:clamp(1.2rem,4vh,1.8rem);}
+  .mode{min-height:34px;padding:5px;}
+  .calcSheet{max-height:60px;}
+  .keypad{gap:4px;}
+  .key{min-height:32px;font-size:1.5rem;border-radius:8px;}
+}
+
 </style></head><body>
 <div class="app">
 <header class="top"><div class="brand">Kalkulator <span>Notes</span></div><div class="tag">Hitung · Catat · Bagikan</div></header>
@@ -30,30 +87,34 @@
 <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key orange" data-action="op" data-value="+">+</button>
 <button class="key wide" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
 </div>
-<section id="extras" class="extras"><section id="notearea" class="notearea show"><label for="note">Catatan tambahan</label><textarea id="note" placeholder="Tambahkan catatan untuk seluruh perhitungan…"></textarea></section><div class="sharebox"><button id="shareWA" class="share whatsapp">WhatsApp</button><button id="shareEmail" class="share email">Email</button><button id="copy" class="share copy">Salin</button></div><div class="savebar"><button id="saveCurrent" class="savebtn">💾 Simpan</button><button id="clearDraft" class="deleteall">🗑️ Bersihkan</button></div><section class="savedpanel"><div class="savedhead"><h3>📚 Tersimpan</h3><button id="deleteAllSaved" class="deleteall">Hapus Semua</button></div><div id="savedList" class="savedlist"></div></section></section>
+<section id="extras" class="extras"><button type="button" id="closeExtras" class="extrasClose" aria-label="Tutup fitur">Tutup ✕</button><section id="notearea" class="notearea show"><label for="note">Catatan tambahan</label><textarea id="note" placeholder="Tambahkan catatan untuk seluruh perhitungan…"></textarea></section><div class="sharebox"><button id="shareWA" class="share whatsapp">WhatsApp</button><button id="shareEmail" class="share email">Email</button><button id="copy" class="share copy">Salin</button></div><div class="savebar"><button id="saveCurrent" class="savebtn">💾 Simpan</button><button id="clearDraft" class="deleteall">🗑️ Bersihkan</button></div><section class="savedpanel"><div class="savedhead"><h3>📚 Tersimpan</h3><button id="deleteAllSaved" class="deleteall">Hapus Semua</button></div><div id="savedList" class="savedlist"></div></section></section>
 <div class="footer">Kalkulator Notes · Catatan perhitungan siap dibagikan</div>
 </div>
 <script>
 (()=>{
 const exprEl=document.getElementById('expr'),resultEl=document.getElementById('result'),keypad=document.getElementById('keypad'),note=document.getElementById('note'),calcSheet=document.getElementById('calcSheet'),countBtn=document.getElementById('countBtn'),moreBtn=document.getElementById('moreBtn'),extras=document.getElementById('extras');
-let current='0',stored=null,operator=null,fresh=true,expression='',finalValue=null,rows=[],editingIndex=null,extrasOpen=false;
+let current='0',currentPercent=false,stored=null,storedDisplay='',operator=null,fresh=true,expression='',finalValue=null,rows=[],editingIndex=null,extrasOpen=false;
 const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('id-ID',{maximumFractionDigits:10}).format(n):'Error';
-function render(){resultEl.textContent=fmt(Number(current));resultEl.classList.toggle('small',resultEl.textContent.length>14);exprEl.textContent=expression||' ';renderSheet();saveDraft()}
-function inputNum(v){if(fresh){current=v==='.'?'0.':v;fresh=false}else if(v==='.'&&current.includes('.'))return;else current=current==='0'&&v!=='.'?v:current+v;finalValue=null;render()}
-function op(v){const n=Number(current);if(stored!==null&&operator&&!fresh){calc(false);stored=Number(current)}else stored=n;operator=v;expression=fmt(stored)+' '+v;fresh=true;render()}
-function calc(commit=true){if(stored===null||!operator)return;let b=Number(current),a=stored,r;switch(operator){case'+':r=a+b;break;case'−':r=a-b;break;case'×':r=a*b;break;case'÷':r=b===0?NaN:a/b;break}let expr=fmt(a)+' '+operator+' '+fmt(b);current=String(r);stored=null;operator=null;fresh=true;expression=expr+' =';finalValue=r;if(commit&&Number.isFinite(r)){const row={expr,result:fmt(r),a,op:expressionOperator(expr),b};if(editingIndex!==null){rows[editingIndex]=row;editingIndex=null}else rows.push(row)}render()}
+function rawNumberText(raw){const value=String(raw);if(/[eE]/.test(value))return fmt(Number(value));const negative=value.startsWith('-');const unsigned=negative?value.slice(1):value;const parts=unsigned.split('.');const whole=(Number(parts[0]||'0')).toLocaleString('id-ID',{maximumFractionDigits:0});return (negative?'-':'')+whole+(parts.length>1?','+parts.slice(1).join(''): '')}
+function currentValue(){const n=Number(current);return currentPercent?n/100:n}
+function currentText(){return rawNumberText(current)+(currentPercent?'%':'')}
+function render(){resultEl.textContent=currentText();resultEl.classList.toggle('small',resultEl.textContent.length>14);exprEl.textContent=expression||' ';renderSheet();saveDraft()}
+function inputNum(v){if(fresh){current=v==='.'?'0.':v;currentPercent=false;fresh=false}else if(v==='.'&&current.includes('.'))return;else current=current==='0'&&v!=='.'?v:current+v;finalValue=null;render()}
+function op(v){const n=currentValue(),text=currentText();if(stored!==null&&operator&&!fresh){calc(false);stored=Number(current);storedDisplay=fmt(stored)}else{stored=n;storedDisplay=text}operator=v;expression=(storedDisplay||fmt(stored))+' '+v;fresh=true;render()}
+function calc(commit=true){if(stored===null||!operator)return;let b=currentValue(),a=stored,r;const aText=storedDisplay||fmt(a),bText=currentText(),bRaw=Number(current);switch(operator){case'+':r=a+b;break;case'−':r=a-b;break;case'×':r=a*b;break;case'÷':r=b===0?NaN:a/b;break}let expr=aText+' '+operator+' '+bText;current=String(r);currentPercent=false;stored=null;storedDisplay='';operator=null;fresh=true;expression=expr+' =';finalValue=r;if(commit&&Number.isFinite(r)){const row={expr,result:fmt(r),a,op:expressionOperator(expr),b,bRaw,bPercent:bText.endsWith('%'),aText,bText};if(editingIndex!==null){rows[editingIndex]=row;editingIndex=null}else rows.push(row)}render()}
 function expressionOperator(e){for(const o of ['+','−','×','÷'])if(e.includes(' '+o+' '))return o;return null}
-function clear(){current='0';stored=null;operator=null;fresh=true;expression='';finalValue=null;editingIndex=null;render()}
-function back(){if(fresh){if(operator){operator=null;stored=null;expression='';fresh=true;render()}return}current=current.length>1?current.slice(0,-1):'0';if(current==='-'||current==='')current='0';render()}
-function percent(){current=String(Number(current)/100);fresh=true;render()}
+function clear(){current='0';currentPercent=false;stored=null;storedDisplay='';operator=null;fresh=true;expression='';finalValue=null;editingIndex=null;render()}
+function back(){if(currentPercent){currentPercent=false;fresh=false;render();return}if(fresh){if(operator){operator=null;stored=null;storedDisplay='';expression='';fresh=true;render()}return}current=current.length>1?current.slice(0,-1):'0';if(current==='-'||current==='')current='0';render()}
+function percent(){if(currentPercent)return;currentPercent=true;fresh=true;finalValue=null;render()}
 function formatRow(r){return r.expr.replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-')+' = '+r.result}
-function renderSheet(){calcSheet.innerHTML=rows.map((r,i)=>`<div class="calcrow ${editingIndex===i?'active':''}" data-edit="${i}"><div><div class="num">${String(i+1).padStart(2,'0')}${editingIndex===i?' · EDIT':''}</div><div class="line">${escapeHtml(formatRow(r))}</div></div><button class="delrow" data-del="${i}" aria-label="Hapus">×</button></div>`).join('')}
+function renderSheet(){calcSheet.innerHTML=rows.map((r,i)=>`<div class="calcrow ${editingIndex===i?'active':''}" data-edit="${i}"><div><div class="num">${String(i+1).padStart(2,'0')}${editingIndex===i?' · EDIT':''}</div><div class="line">${escapeHtml(formatRow(r))}</div></div><button class="delrow" data-del="${i}" aria-label="Hapus">×</button></div>`).join('');if(rows.length&&editingIndex===null)calcSheet.scrollTop=calcSheet.scrollHeight}
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 keypad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,v=b.dataset.value;if(a==='clear')clear();else if(a==='back')back();else if(a==='percent')percent();else if(a==='op')op(v);else if(a==='equals')calc(true);else if(v!==undefined)inputNum(v)});
 countBtn.onclick=()=>{if(editingIndex!==null){editingIndex=null}clear();countBtn.classList.add('active')};
 moreBtn.onclick=()=>{extrasOpen=!extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen)};
-calcSheet.addEventListener('click',e=>{const del=e.target.closest('[data-del]');if(del){const i=Number(del.dataset.del);if(confirm('Hapus perhitungan ini?')){rows.splice(i,1);if(editingIndex===i)editingIndex=null;render()}return}const r=e.target.closest('[data-edit]');if(!r)return;const i=Number(r.dataset.edit),row=rows[i];editingIndex=i;stored=row.a;operator=row.op;current=String(row.b);fresh=false;expression=fmt(row.a)+' '+row.op;finalValue=null;render();window.scrollTo({top:0,behavior:'smooth'})});
-function shareText(){let text='Perhitungan:\n'+rows.map(r=>formatRow(r)).join('\n');if(!rows.length){const val=finalValue!==null?fmt(finalValue):fmt(Number(current));if(expression)text+='\n'+expression.replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s*=\s*$/,'')+' = '+val;else text+='\n'+val}const n=note.value.trim();if(n)text+='\n\nCatatan:\n'+n;return text}
+document.getElementById('closeExtras').onclick=()=>{extrasOpen=false;extras.classList.remove('show');moreBtn.classList.remove('active')};
+calcSheet.addEventListener('click',e=>{const del=e.target.closest('[data-del]');if(del){const i=Number(del.dataset.del);if(confirm('Hapus perhitungan ini?')){rows.splice(i,1);if(editingIndex===i)editingIndex=null;render()}return}const r=e.target.closest('[data-edit]');if(!r)return;const i=Number(r.dataset.edit),row=rows[i];editingIndex=i;stored=row.a;storedDisplay=row.aText||fmt(row.a);operator=row.op;current=String(row.bRaw??row.b);currentPercent=!!row.bPercent||String(row.bText||'').endsWith('%');fresh=false;expression=storedDisplay+' '+row.op;finalValue=null;render();window.scrollTo({top:0,behavior:'smooth'})});
+function shareText(){let text='Perhitungan:\n'+rows.map(r=>formatRow(r)).join('\n');if(!rows.length){const val=finalValue!==null?fmt(finalValue):fmt(currentValue());if(currentPercent)text+='\n'+currentText()+' = '+fmt(currentValue());else if(expression)text+='\n'+expression.replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s*=\s*$/,'')+' = '+val;else text+='\n'+currentText()}const n=note.value.trim();if(n)text+='\n\nCatatan:\n'+n;return text}
 document.getElementById('shareWA').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
 document.getElementById('shareEmail').onclick=()=>location.href='mailto:?subject='+encodeURIComponent('Perhitungan')+'&body='+encodeURIComponent(shareText());
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());alert('Teks berhasil disalin')}catch{prompt('Salin teks berikut:',shareText())}};
@@ -61,7 +122,7 @@ window.addEventListener('keydown',e=>{if(document.activeElement===note)return;co
 const STORAGE_KEY='kalkulatorNotesSaved_v2',DRAFT_KEY='kalkulatorNotesDraft_v2',savedList=document.getElementById('savedList');
 function getSaved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
 function persistSaved(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));renderSaved()}
-function draft(){return{current,stored,operator,fresh,expression,finalValue,note:note.value,rows,editingIndex,extrasOpen}}
+function draft(){return{current,currentPercent,stored,storedDisplay,operator,fresh,expression,finalValue,note:note.value,rows,editingIndex,extrasOpen}}
 function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft()))}catch{}}
 function renderSaved(){const items=getSaved();if(!items.length){savedList.innerHTML='<div class="empty">Belum ada catatan tersimpan.</div>';return}savedList.innerHTML=items.map(it=>`<article class="saveditem"><div class="saveditemtop"><div><div class="savedvalue">${escapeHtml(it.title||it.date)}</div><div class="savedmeta">${escapeHtml(it.date)}</div></div></div><div class="savedpreview">${escapeHtml((it.rows||[]).map(formatRow).join('\n'))} ${escapeHtml(it.note||'')}</div><div class="savedactions"><button data-open="${it.id}">Buka</button><button data-share="${it.id}">Bagikan</button><button class="del" data-delete="${it.id}">Hapus</button></div></article>`).join('')}
 document.getElementById('saveCurrent').onclick=()=>{const item={id:Date.now().toString(),date:new Date().toLocaleString('id-ID'),title:rows.length?rows.length+' perhitungan':fmt(Number(current)),rows:JSON.parse(JSON.stringify(rows)),note:note.value.trim()};getSaved().unshift(item);persistSaved(getSaved());alert('Catatan kalkulasi disimpan sementara')};
@@ -69,7 +130,7 @@ document.getElementById('clearDraft').onclick=()=>{if(confirm('Bersihkan seluruh
 document.getElementById('deleteAllSaved').onclick=()=>{if(getSaved().length&&confirm('Hapus semua catatan tersimpan?'))persistSaved([])};
 savedList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const items=getSaved(),id=b.dataset.open||b.dataset.share||b.dataset.delete,item=items.find(x=>x.id===id);if(!item)return;if(b.dataset.open){rows=JSON.parse(JSON.stringify(item.rows||[]));note.value=item.note||'';clear();extrasOpen=true;extras.classList.add('show');moreBtn.classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'})}else if(b.dataset.share){const txt='Perhitungan:\n'+(item.rows||[]).map(formatRow).join('\n')+(item.note?'\n\nCatatan:\n'+item.note:'');if(navigator.share)navigator.share({title:'Perhitungan',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>alert('Teks disalin')).catch(()=>prompt('Salin teks:',txt))}else if(b.dataset.delete){if(confirm('Hapus catatan ini?'))persistSaved(items.filter(x=>x.id!==id))}});
 note.addEventListener('input',saveDraft);window.addEventListener('beforeunload',saveDraft);
-function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d){current=d.current??'0';stored=d.stored??null;operator=d.operator??null;fresh=d.fresh??true;expression=d.expression??'';finalValue=d.finalValue??null;note.value=d.note??'';rows=d.rows||[];editingIndex=d.editingIndex??null;extrasOpen=!!d.extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);render()}}catch{}}
+function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d){current=d.current??'0';currentPercent=!!d.currentPercent;stored=d.stored??null;storedDisplay=d.storedDisplay??'';operator=d.operator??null;fresh=d.fresh??true;expression=d.expression??'';finalValue=d.finalValue??null;note.value=d.note??'';rows=d.rows||[];editingIndex=d.editingIndex??null;extrasOpen=!!d.extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);render()}}catch{}}
 restoreDraft();renderSaved();render();
 })();
 </script>

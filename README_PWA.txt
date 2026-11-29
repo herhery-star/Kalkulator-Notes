@@ -4,7 +4,7 @@ Paket PWA untuk aplikasi Kalkulator Notes.
 
 ## Isi folder
 
-- `index.html` — aplikasi Kalkulator Notes versi multi-perhitungan, edit, notes, share, dan penyimpanan sementara.
+- `index.html` — aplikasi Kalkulator Notes versi multi-perhitungan, edit, notes, share, penyimpanan sementara, format persen (%) dan desimal, serta tata letak layar ponsel yang menahan keypad di bagian bawah dan membuat daftar perhitungan dapat digulir.
 - `manifest.webmanifest` — identitas dan pengaturan instalasi PWA.
 - `sw.js` — service worker untuk cache aplikasi dan penggunaan offline setelah kunjungan pertama.
 - `icons/` — ikon aplikasi orange, hitam, dan putih untuk Android, browser, serta iOS.
@@ -25,4 +25,4 @@ Buka aplikasi sekali saat online dan tunggu service worker terpasang. Setelah it
 
 - PWA membutuhkan HTTPS (atau `localhost` untuk pengujian lokal). Membuka file HTML langsung (`file://`) tidak mengaktifkan service worker.
 - Data catatan tersimpan secara lokal pada browser/perangkat yang sama, bukan tersinkron otomatis antarperangkat.
-- Jika kelak mengubah file aplikasi dan ingin memaksa semua perangkat mengambil cache baru, ubah nilai `CACHE_NAME` di `sw.js` (misalnya `kalkulator-notes-shell-v2`).
+- Cache aplikasi telah dinaikkan ke `kalkulator-notes-shell-v3` agar versi tata letak terbaru diambil saat service worker diperbarui.
