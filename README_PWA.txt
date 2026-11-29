@@ -32,3 +32,28 @@ Pembaruan MultiCount:
 - Tombol '+Count' memulai kelompok perhitungan baru yang terpisah.
 - Setiap ekspresi ditampilkan tetap satu baris; bila terlalu panjang, geser horizontal pada baris tersebut untuk melihat bagian lainnya.
 - Teks yang dibagikan memisahkan kelompok Count dengan satu baris kosong.
+
+
+Pembaruan Expression Flow:
+- Saat mengetik, seluruh ekspresi dan semua operator tetap terlihat pada baris ekspresi; preview hasil dihitung dinamis.
+- Tombol '=' menyimpan satu ekspresi lengkap sebagai satu baris histori, lalu display hanya menunjukkan hasil.
+- Setelah '=', menekan operator meneruskan hasil sebelumnya sebagai angka pertama untuk hitungan berikutnya.
+- Tombol '+Count' memulai kelompok perhitungan baru yang terpisah.
+- Mendukung prioritas operasi standar (kali/bagi sebelum tambah/kurang), persen postfix (%) dan desimal dengan koma pada tampilan.
+- Mengetuk baris histori memuat ekspresi utuh ke display untuk diedit; '=' memperbarui baris yang sama.
+- Cache service worker dinaikkan ke kalkulator-notes-shell-v5.
+
+
+Pembaruan perilaku display (v6):
+- Selama mengetik, seluruh ekspresi dipertahankan pada baris display bagian atas. Ukuran teks mengecil otomatis agar muat bila memungkinkan; ekspresi yang sangat panjang tetap dapat digeser mendatar tanpa pindah baris.
+- Setelah tombol = ditekan, ekspresi lengkap tetap terlihat di bagian atas dan hasil tampil besar di kanan bawah display.
+- Hasil terakhir menjadi angka awal ketika operator berikutnya ditekan, sehingga pengguna dapat melanjutkan operasi tanpa kehilangan histori ekspresi sebelumnya.
+- Tombol +Count memulai perhitungan baru dalam kelompok Count baru.
+
+
+Pembaruan Clear All (v7):
+- Tombol Clear pada panel fitur menghapus semua baris hasil perhitungan pada lembar aktif sekaligus input kalkulasi yang belum diselesaikan.
+- Penghapusan meminta konfirmasi terlebih dahulu.
+- Catatan teks (Notes) dan daftar catatan yang telah disimpan tidak ikut dihapus.
+- Tombol × pada setiap baris tetap tersedia untuk menghapus satu perhitungan saja.
+- Cache service worker dinaikkan ke kalkulator-notes-shell-v7.

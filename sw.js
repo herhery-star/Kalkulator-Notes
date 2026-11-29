@@ -1,5 +1,5 @@
 /* Kalkulator Notes PWA - offline app shell */
-const CACHE_NAME = 'kalkulator-notes-shell-v4';
+const CACHE_NAME = 'kalkulator-notes-shell-v7';
 const APP_SHELL = [
   './',
   './index.html',

@@ -87,53 +87,187 @@ body{min-height:100%;}
 <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key orange" data-action="op" data-value="+">+</button>
 <button class="key wide" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
 </div>
-<section id="extras" class="extras"><button type="button" id="closeExtras" class="extrasClose" aria-label="Tutup fitur">Tutup ✕</button><section id="notearea" class="notearea show"><label for="note">Catatan tambahan</label><textarea id="note" placeholder="Tambahkan catatan untuk seluruh perhitungan…"></textarea></section><div class="sharebox"><button id="shareWA" class="share whatsapp">WhatsApp</button><button id="shareEmail" class="share email">Email</button><button id="copy" class="share copy">Salin</button></div><div class="savebar"><button id="saveCurrent" class="savebtn">💾 Simpan</button><button id="clearDraft" class="deleteall">🗑️ Bersihkan</button></div><section class="savedpanel"><div class="savedhead"><h3>📚 Tersimpan</h3><button id="deleteAllSaved" class="deleteall">Hapus Semua</button></div><div id="savedList" class="savedlist"></div></section></section>
+<section id="extras" class="extras"><button type="button" id="closeExtras" class="extrasClose" aria-label="Tutup fitur">Tutup ✕</button><section id="notearea" class="notearea show"><label for="note">Catatan tambahan</label><textarea id="note" placeholder="Tambahkan catatan untuk seluruh perhitungan…"></textarea></section><div class="sharebox"><button id="shareWA" class="share whatsapp">WhatsApp</button><button id="shareEmail" class="share email">Email</button><button id="copy" class="share copy">Salin</button></div><div class="savebar"><button id="saveCurrent" class="savebtn">💾 Simpan</button><button id="clearDraft" class="deleteall" aria-label="Hapus seluruh hasil perhitungan">Clear</button></div><section class="savedpanel"><div class="savedhead"><h3>📚 Tersimpan</h3><button id="deleteAllSaved" class="deleteall">Hapus Semua</button></div><div id="savedList" class="savedlist"></div></section></section>
 <div class="footer">Kalkulator Notes · Catatan perhitungan siap dibagikan</div>
 </div>
 <script>
 (()=>{
 const exprEl=document.getElementById('expr'),resultEl=document.getElementById('result'),keypad=document.getElementById('keypad'),note=document.getElementById('note'),calcSheet=document.getElementById('calcSheet'),countBtn=document.getElementById('countBtn'),moreBtn=document.getElementById('moreBtn'),extras=document.getElementById('extras');
-let current='0',currentPercent=false,stored=null,storedDisplay='',operator=null,fresh=true,expression='',finalValue=null,rows=[],editingIndex=null,extrasOpen=false,currentGroup=1;
+let inputExpr='',lastResult=null,afterEquals=false,rows=[],editingIndex=null,extrasOpen=false,currentGroup=1;
 const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('id-ID',{maximumFractionDigits:10}).format(n):'Error';
-function rawNumberText(raw){const value=String(raw);if(/[eE]/.test(value))return fmt(Number(value));const negative=value.startsWith('-');const unsigned=negative?value.slice(1):value;const parts=unsigned.split('.');const whole=(Number(parts[0]||'0')).toLocaleString('id-ID',{maximumFractionDigits:0});return (negative?'-':'')+whole+(parts.length>1?','+parts.slice(1).join(''): '')}
-function currentValue(){const n=Number(current);return currentPercent?n/100:n}
-function currentText(){return rawNumberText(current)+(currentPercent?'%':'')}
-function render(){resultEl.textContent=currentText();resultEl.classList.toggle('small',resultEl.textContent.length>14);exprEl.textContent=expression||' ';exprEl.scrollLeft=exprEl.scrollWidth;renderSheet();saveDraft()}
-function inputNum(v){if(fresh){current=v==='.'?'0.':v;currentPercent=false;fresh=false;expression=''}else if(v==='.'&&current.includes('.'))return;else current=current==='0'&&v!=='.'?v:current+v;finalValue=null;render()}
-function op(v){const n=currentValue(),text=currentText();if(stored!==null&&operator&&!fresh){calc(false);stored=Number(current);storedDisplay=fmt(stored)}else{stored=n;storedDisplay=text}operator=v;expression=(storedDisplay||fmt(stored))+' '+v;fresh=true;render()}
-function calc(commit=true){if(stored===null||!operator)return;let b=currentValue(),a=stored,r;const aText=storedDisplay||fmt(a),bText=currentText(),bRaw=Number(current);switch(operator){case'+':r=a+b;break;case'−':r=a-b;break;case'×':r=a*b;break;case'÷':r=b===0?NaN:a/b;break}let expr=aText+' '+operator+' '+bText;current=String(r);currentPercent=false;stored=null;storedDisplay='';operator=null;fresh=true;expression=expr+' =';finalValue=r;if(commit&&Number.isFinite(r)){const target=editingIndex;const rowGroup=target!==null?groupNumber(rows[target]):currentGroup;const row={expr,result:fmt(r),a,op:expressionOperator(expr),b,bRaw,bPercent:bText.endsWith('%'),aText,bText,group:rowGroup};if(target!==null){rows[target]=row;editingIndex=null;currentGroup=maxGroup()}else rows.push(row)}render()}
-function expressionOperator(e){for(const o of ['+','−','×','÷'])if(e.includes(' '+o+' '))return o;return null}
-function clear(){if(editingIndex!==null){editingIndex=null;if(rows.length)currentGroup=maxGroup()}current='0';currentPercent=false;stored=null;storedDisplay='';operator=null;fresh=true;expression='';finalValue=null;render()}
-function back(){if(currentPercent){currentPercent=false;fresh=false;render();return}if(fresh){if(operator){operator=null;stored=null;storedDisplay='';expression='';fresh=true;render()}return}current=current.length>1?current.slice(0,-1):'0';if(current==='-'||current==='')current='0';render()}
-function percent(){if(currentPercent)return;currentPercent=true;fresh=true;finalValue=null;render()}
-function groupNumber(row){return Number.isInteger(row?.group)&&row.group>0?row.group:1}
-function maxGroup(){return rows.reduce((m,r)=>Math.max(m,groupNumber(r)),0)}
-function formatRow(r){return r.expr.replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-')+' = '+r.result}
-function groupedRows(sourceRows){const lines=[];let lastGroup=null;for(const row of sourceRows||[]){const group=groupNumber(row);if(lastGroup!==null&&group!==lastGroup)lines.push('');lines.push(formatRow(row));lastGroup=group}return lines.join('\n')}
-function renderSheet(){const groups=[];rows.forEach((r,i)=>{const id=groupNumber(r);let g=groups[groups.length-1];if(!g||g.id!==id){g={id,items:[]};groups.push(g)}g.items.push({r,i})});if(rows.length&&currentGroup>maxGroup())groups.push({id:currentGroup,items:[],pending:true});calcSheet.innerHTML=groups.map(g=>`<section class="countGroup"><div class="countGroupHead">COUNT ${String(g.id).padStart(2,'0')}</div>${g.pending?'<div class="countPlaceholder">Perhitungan baru</div>':g.items.map(({r,i},lineIndex)=>`<div class="calcrow ${editingIndex===i?'active':''}" data-edit="${i}"><div><div class="num">${String(lineIndex+1).padStart(2,'0')}${editingIndex===i?' · EDIT':''}</div><div class="line">${escapeHtml(formatRow(r))}</div></div><button class="delrow" data-del="${i}" aria-label="Hapus">×</button></div>`).join('')}</section>`).join('');if(rows.length&&editingIndex===null)calcSheet.scrollTop=calcSheet.scrollHeight;calcSheet.querySelectorAll('.calcrow .line').forEach(line=>{line.scrollLeft=line.scrollWidth})}
-function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-keypad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,v=b.dataset.value;if(a==='clear')clear();else if(a==='back')back();else if(a==='percent')percent();else if(a==='op')op(v);else if(a==='equals')calc(true);else if(v!==undefined)inputNum(v)});
-countBtn.onclick=()=>{editingIndex=null;currentGroup=rows.length?maxGroup()+1:1;clear();countBtn.classList.add('active')};
-moreBtn.onclick=()=>{extrasOpen=!extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen)};
-document.getElementById('closeExtras').onclick=()=>{extrasOpen=false;extras.classList.remove('show');moreBtn.classList.remove('active')};
-calcSheet.addEventListener('click',e=>{const del=e.target.closest('[data-del]');if(del){const i=Number(del.dataset.del);if(confirm('Hapus perhitungan ini?')){rows.splice(i,1);if(editingIndex===i)editingIndex=null;render()}return}const r=e.target.closest('[data-edit]');if(!r)return;const i=Number(r.dataset.edit),row=rows[i];editingIndex=i;currentGroup=groupNumber(row);stored=row.a;storedDisplay=row.aText||fmt(row.a);operator=row.op;current=String(row.bRaw??row.b);currentPercent=!!row.bPercent||String(row.bText||'').endsWith('%');fresh=false;expression=storedDisplay+' '+row.op;finalValue=null;render();window.scrollTo({top:0,behavior:'smooth'})});
-function shareText(){let text='Perhitungan:\n'+groupedRows(rows);if(!rows.length){const val=finalValue!==null?fmt(finalValue):fmt(currentValue());if(currentPercent)text+='\n'+currentText()+' = '+fmt(currentValue());else if(expression)text+='\n'+expression.replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s*=\s*$/,'')+' = '+val;else text+='\n'+currentText()}const n=note.value.trim();if(n)text+='\n\nCatatan:\n'+n;return text}
+const isOperator=c=>['+','−','-','×','÷','*','/'].includes(c);
+function numericString(n){if(!Number.isFinite(n))return '0';return String(Number(n.toPrecision(12)));}
+function evaluateExpression(source){
+  if(!source||!String(source).trim())return null;
+  const s=String(source).replace(/\s+/g,'').replace(/x/gi,'×');
+  const tokens=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/[0-9.]/.test(c)){
+      const m=s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+      if(!m)return null;const n=Number(m[0]);if(!Number.isFinite(n))return null;tokens.push({type:'num',value:n});i+=m[0].length;continue;
+    }
+    if(['+','−','-','×','÷','*','/','%'].includes(c)){tokens.push({type:'op',value:c});i++;continue;}
+    return null;
+  }
+  let pos=0;
+  function factor(){
+    let sign=1;
+    while(tokens[pos]?.type==='op'&&(tokens[pos].value==='+'||tokens[pos].value==='−'||tokens[pos].value==='-')){if(tokens[pos].value!==' +')sign*=tokens[pos].value==='+'?1:-1;pos++;}
+    const t=tokens[pos++];if(!t||t.type!=='num')throw new Error('number expected');
+    let v=sign*t.value;
+    while(tokens[pos]?.type==='op'&&tokens[pos].value==='%'){v/=100;pos++;}
+    return v;
+  }
+  function term(){let v=factor();while(tokens[pos]?.type==='op'&&['×','÷','*','/'].includes(tokens[pos].value)){const op=tokens[pos++].value,b=factor();v=(op==='×'||op==='*')?v*b:(b===0?NaN:v/b);}return v;}
+  function expression(){let v=term();while(tokens[pos]?.type==='op'&&['+','−','-'].includes(tokens[pos].value)){const op=tokens[pos++].value,b=term();v=(op==='+')?v+b:v-b;}return v;}
+  try{const value=expression();if(pos!==tokens.length||!Number.isFinite(value))return null;return value;}catch{return null;}
+}
+function evaluatePartial(source){let s=String(source||'').trim();if(!s)return null;if(isOperator(s.slice(-1)))s=s.slice(0,-1);return evaluateExpression(s);}
+function displayExpression(raw,share=false){
+  let out='';const s=String(raw||'');
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==='*'||c==='×')out+=share?' x ':' × ';
+    else if(c==='/'||c==='÷')out+=share?' / ':' ÷ ';
+    else if(c==='+' )out+=' + ';
+    else if(c==='-'||c==='−'){
+      const unary=i===0||isOperator(s[i-1]);
+      out+=unary?(share?'-':'−'):(share?' - ':' − ');
+    }else if(c==='.')out+=',';
+    else out+=c;
+  }
+  return out.trim();
+}
+function fitExpressionDisplay(){
+  // Keep the full expression on one line and shrink it to fit when possible.
+  // Very long expressions remain horizontally scrollable rather than wrapping.
+  exprEl.style.fontSize='';
+  const base=parseFloat(getComputedStyle(exprEl).fontSize)||24;
+  const min=14;
+  let size=base;
+  while(exprEl.scrollWidth>exprEl.clientWidth+1 && size>min){
+    size=Math.max(min,size-1);
+    exprEl.style.fontSize=size+'px';
+  }
+  exprEl.scrollLeft=exprEl.scrollWidth;
+}
+function render(){
+  const preview=afterEquals?lastResult:(inputExpr?evaluatePartial(inputExpr):null);
+  // Keep the completed expression visible above the result after pressing '='.
+  exprEl.textContent=inputExpr?displayExpression(inputExpr):' ';
+  fitExpressionDisplay();
+  resultEl.textContent=Number.isFinite(preview)?fmt(preview):(inputExpr?'0':'0');
+  resultEl.classList.toggle('small',resultEl.textContent.length>14);
+  renderSheet();saveDraft();
+}
+function inputNum(v){
+  if(afterEquals){inputExpr='';afterEquals=false;lastResult=null;editingIndex=null;}
+  const last=inputExpr.slice(-1);
+  if(v==='.'){
+    const token=(inputExpr.match(/(?:^|[+−\-×÷*/])([^+−\-×÷*/]*)$/)||[])[1]||'';
+    if(token.includes('.'))return;
+    if(!token||isOperator(last))inputExpr+='0.';else inputExpr+='.';
+  }else inputExpr+=v;
+  render();
+}
+function op(v){
+  if(afterEquals){
+    // Continue from the completed result, while the completed expression stays in history.
+    if(!Number.isFinite(lastResult))return;
+    inputExpr=numericString(lastResult)+v;
+    afterEquals=false;
+    editingIndex=null;
+    render();
+    return;
+  }
+  if(!inputExpr){if(v==='−'||v==='-')inputExpr='−';else return;render();return;}
+  const last=inputExpr.slice(-1);
+  if(isOperator(last)){
+    // A minus immediately after another operator is a unary sign; other operators replace the trailing operator.
+    if((v==='−'||v==='-')&&last!=='−'&&last!=='-')inputExpr+='−';
+    else inputExpr=inputExpr.slice(0,-1)+v;
+  }else inputExpr+=v;
+  render();
+}
+function percent(){
+  if(afterEquals){
+    if(!Number.isFinite(lastResult))return;
+    inputExpr=numericString(lastResult)+'%';
+    afterEquals=false;
+    editingIndex=null;
+    render();
+    return;
+  }
+  if(!inputExpr)return;
+  const last=inputExpr.slice(-1);if(isOperator(last)||last==='%')return;
+  inputExpr+='%';render();
+}
+function back(){
+  if(afterEquals){inputExpr=numericString(lastResult??0);afterEquals=false;lastResult=null;editingIndex=null;}
+  if(inputExpr)inputExpr=inputExpr.slice(0,-1);
+  render();
+}
+function clear(){inputExpr='';lastResult=null;afterEquals=false;editingIndex=null;render();}
+function groupNumber(row){return Number.isInteger(row?.group)&&row.group>0?row.group:1;}
+function maxGroup(){return rows.reduce((m,r)=>Math.max(m,groupNumber(r)),0);}
+function formatRow(r){return displayExpression(r.expr,true)+' = '+r.result;}
+function groupedRows(sourceRows){const lines=[];let lastGroup=null;for(const row of sourceRows||[]){const group=groupNumber(row);if(lastGroup!==null&&group!==lastGroup)lines.push('');lines.push(formatRow(row));lastGroup=group;}return lines.join('\n');}
+function renderSheet(){
+  const groups=[];rows.forEach((r,i)=>{const id=groupNumber(r);let g=groups[groups.length-1];if(!g||g.id!==id){g={id,items:[]};groups.push(g);}g.items.push({r,i});});
+  if(currentGroup>maxGroup()||!rows.length)groups.push({id:currentGroup,items:[],pending:true});
+  calcSheet.innerHTML=groups.map(g=>`<section class="countGroup"><div class="countGroupHead">COUNT ${String(g.id).padStart(2,'0')}</div>${g.pending?'<div class="countPlaceholder">Perhitungan baru</div>':g.items.map(({r,i},lineIndex)=>`<div class="calcrow ${editingIndex===i?'active':''}" data-edit="${i}"><div><div class="num">${String(lineIndex+1).padStart(2,'0')}${editingIndex===i?' · EDIT':''}</div><div class="line">${escapeHtml(formatRow(r))}</div></div><button class="delrow" data-del="${i}" aria-label="Hapus">×</button></div>`).join('')}</section>`).join('');
+  if(rows.length&&editingIndex===null)calcSheet.scrollTop=calcSheet.scrollHeight;
+  calcSheet.querySelectorAll('.calcrow .line').forEach(line=>{line.scrollLeft=line.scrollWidth;});
+}
+function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function calculate(){
+  // Do not add the same history row again when '=' is pressed repeatedly.
+  if(!inputExpr||afterEquals)return;
+  const value=evaluateExpression(inputExpr);
+  if(!Number.isFinite(value)){resultEl.textContent='Error';return;}
+  const target=editingIndex;
+  const group=target!==null?groupNumber(rows[target]):currentGroup;
+  const row={expr:inputExpr,result:fmt(value),value,group};
+  if(target!==null){rows[target]=row;editingIndex=null;}else rows.push(row);
+  // Keep the complete typed expression in the upper display; show its result below.
+  // The next operator uses lastResult as the first number of the next expression.
+  lastResult=value;afterEquals=true;currentGroup=group;render();
+}
+keypad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,v=b.dataset.value;if(a==='clear')clear();else if(a==='back')back();else if(a==='percent')percent();else if(a==='op')op(v);else if(a==='equals')calculate();else if(v!==undefined)inputNum(v);});
+countBtn.onclick=()=>{editingIndex=null;currentGroup=rows.length?Math.max(currentGroup,maxGroup())+1:1;inputExpr='';lastResult=null;afterEquals=false;render();countBtn.classList.add('active');};
+moreBtn.onclick=()=>{extrasOpen=!extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);};
+document.getElementById('closeExtras').onclick=()=>{extrasOpen=false;extras.classList.remove('show');moreBtn.classList.remove('active');};
+calcSheet.addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){const i=Number(del.dataset.del);if(confirm('Hapus perhitungan ini?')){rows.splice(i,1);if(editingIndex===i)editingIndex=null;else if(editingIndex!==null&&editingIndex>i)editingIndex--;if(!rows.length)currentGroup=1;render();}return;}
+  const el=e.target.closest('[data-edit]');if(!el)return;
+  const i=Number(el.dataset.edit),row=rows[i];editingIndex=i;currentGroup=groupNumber(row);inputExpr=row.expr||'';lastResult=null;afterEquals=false;render();
+});
+function rowsForShare(){const out=JSON.parse(JSON.stringify(rows));if(inputExpr&&!afterEquals){const value=evaluateExpression(inputExpr);if(Number.isFinite(value)){const r={expr:inputExpr,result:fmt(value),group:currentGroup};if(editingIndex!==null)out[editingIndex]=r;else out.push(r);}}return out;}
+function shareText(){const selected=rowsForShare();let text='Perhitungan:'+(selected.length?'\n'+groupedRows(selected):'');const n=note.value.trim();if(n)text+='\n\nCatatan:\n'+n;return text;}
 document.getElementById('shareWA').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
 document.getElementById('shareEmail').onclick=()=>location.href='mailto:?subject='+encodeURIComponent('Perhitungan')+'&body='+encodeURIComponent(shareText());
-document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());alert('Teks berhasil disalin')}catch{prompt('Salin teks berikut:',shareText())}};
-window.addEventListener('keydown',e=>{if(document.activeElement===note)return;const k=e.key;if(/[0-9]/.test(k))inputNum(k);else if(k==='.')inputNum('.');else if(k==='+')op('+');else if(k==='-')op('−');else if(k==='*')op('×');else if(k==='/'){e.preventDefault();op('÷')}else if(k==='Enter'||k==='=')calc(true);else if(k==='Backspace')back();else if(k==='Escape')clear();else if(k==='%')percent()});
-const STORAGE_KEY='kalkulatorNotesSaved_v2',DRAFT_KEY='kalkulatorNotesDraft_v2',savedList=document.getElementById('savedList');
-function getSaved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
-function persistSaved(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));renderSaved()}
-function draft(){return{current,currentPercent,stored,storedDisplay,operator,fresh,expression,finalValue,note:note.value,rows,editingIndex,extrasOpen,currentGroup}}
-function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft()))}catch{}}
-function renderSaved(){const items=getSaved();if(!items.length){savedList.innerHTML='<div class="empty">Belum ada catatan tersimpan.</div>';return}savedList.innerHTML=items.map(it=>`<article class="saveditem"><div class="saveditemtop"><div><div class="savedvalue">${escapeHtml(it.title||it.date)}</div><div class="savedmeta">${escapeHtml(it.date)}</div></div></div><div class="savedpreview">${escapeHtml(groupedRows(it.rows||[]))} ${escapeHtml(it.note||'')}</div><div class="savedactions"><button data-open="${it.id}">Buka</button><button data-share="${it.id}">Bagikan</button><button class="del" data-delete="${it.id}">Hapus</button></div></article>`).join('')}
-document.getElementById('saveCurrent').onclick=()=>{const item={id:Date.now().toString(),date:new Date().toLocaleString('id-ID'),title:rows.length?rows.length+' perhitungan':fmt(Number(current)),rows:JSON.parse(JSON.stringify(rows)),note:note.value.trim()};getSaved().unshift(item);persistSaved(getSaved());alert('Catatan kalkulasi disimpan sementara')};
-document.getElementById('clearDraft').onclick=()=>{if(confirm('Bersihkan seluruh perhitungan dan catatan saat ini?')){rows=[];currentGroup=1;note.value='';clear();localStorage.removeItem(DRAFT_KEY)}};
-document.getElementById('deleteAllSaved').onclick=()=>{if(getSaved().length&&confirm('Hapus semua catatan tersimpan?'))persistSaved([])};
-savedList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const items=getSaved(),id=b.dataset.open||b.dataset.share||b.dataset.delete,item=items.find(x=>x.id===id);if(!item)return;if(b.dataset.open){rows=JSON.parse(JSON.stringify(item.rows||[]));currentGroup=rows.length?maxGroup():1;note.value=item.note||'';clear();extrasOpen=true;extras.classList.add('show');moreBtn.classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'})}else if(b.dataset.share){const txt='Perhitungan:\n'+groupedRows(item.rows||[])+(item.note?'\n\nCatatan:\n'+item.note:'');if(navigator.share)navigator.share({title:'Perhitungan',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>alert('Teks disalin')).catch(()=>prompt('Salin teks:',txt))}else if(b.dataset.delete){if(confirm('Hapus catatan ini?'))persistSaved(items.filter(x=>x.id!==id))}});
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());alert('Teks berhasil disalin');}catch{prompt('Salin teks berikut:',shareText());}};
+window.addEventListener('keydown',e=>{if(document.activeElement===note)return;const k=e.key;if(/[0-9]/.test(k))inputNum(k);else if(k==='.')inputNum('.');else if(k==='+')op('+');else if(k==='-')op('−');else if(k==='*')op('×');else if(k==='/'){e.preventDefault();op('÷');}else if(k==='Enter'||k==='=')calculate();else if(k==='Backspace')back();else if(k==='Escape')clear();else if(k==='%')percent();});
+const STORAGE_KEY='kalkulatorNotesSaved_v2',DRAFT_KEY='kalkulatorNotesDraft_v4',LEGACY_DRAFT_KEY='kalkulatorNotesDraft_v2',savedList=document.getElementById('savedList');
+function getSaved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return [];}}
+function persistSaved(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));renderSaved();}
+function draft(){return{inputExpr,lastResult,afterEquals,note:note.value,rows,editingIndex,extrasOpen,currentGroup};}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft()));}catch{}}
+function renderSaved(){const items=getSaved();if(!items.length){savedList.innerHTML='<div class="empty">Belum ada catatan tersimpan.</div>';return;}savedList.innerHTML=items.map(it=>`<article class="saveditem"><div class="saveditemtop"><div><div class="savedvalue">${escapeHtml(it.title||it.date)}</div><div class="savedmeta">${escapeHtml(it.date)}</div></div></div><div class="savedpreview">${escapeHtml(groupedRows(it.rows||[]))} ${escapeHtml(it.note||'')}</div><div class="savedactions"><button data-open="${it.id}">Buka</button><button data-share="${it.id}">Bagikan</button><button class="del" data-delete="${it.id}">Hapus</button></div></article>`).join('');}
+document.getElementById('saveCurrent').onclick=()=>{const snapshot=rowsForShare();const item={id:Date.now().toString(),date:new Date().toLocaleString('id-ID'),title:snapshot.length?snapshot.length+' perhitungan':'Catatan kalkulasi',rows:snapshot,note:note.value.trim()};getSaved().unshift(item);persistSaved(getSaved());alert('Catatan kalkulasi disimpan sementara');};
+document.getElementById('clearDraft').onclick=()=>{if(confirm('Hapus seluruh baris hasil perhitungan dan input kalkulasi saat ini? Catatan teks dan catatan tersimpan tidak akan dihapus.')){rows=[];currentGroup=1;editingIndex=null;clear();}};
+document.getElementById('deleteAllSaved').onclick=()=>{if(getSaved().length&&confirm('Hapus semua catatan tersimpan?'))persistSaved([]);};
+savedList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const items=getSaved(),id=b.dataset.open||b.dataset.share||b.dataset.delete,item=items.find(x=>x.id===id);if(!item)return;if(b.dataset.open){rows=JSON.parse(JSON.stringify(item.rows||[]));currentGroup=rows.length?maxGroup():1;note.value=item.note||'';clear();extrasOpen=true;extras.classList.add('show');moreBtn.classList.add('active');render();}else if(b.dataset.share){const txt='Perhitungan:'+(item.rows?.length?'\n'+groupedRows(item.rows):'')+(item.note?'\n\nCatatan:\n'+item.note:'');if(navigator.share)navigator.share({title:'Perhitungan',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>alert('Teks disalin')).catch(()=>prompt('Salin teks:',txt));}else if(b.dataset.delete){if(confirm('Hapus catatan ini?'))persistSaved(items.filter(x=>x.id!==id));}});
 note.addEventListener('input',saveDraft);window.addEventListener('beforeunload',saveDraft);
-function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(d){current=d.current??'0';currentPercent=!!d.currentPercent;stored=d.stored??null;storedDisplay=d.storedDisplay??'';operator=d.operator??null;fresh=d.fresh??true;expression=d.expression??'';finalValue=d.finalValue??null;note.value=d.note??'';rows=(d.rows||[]).map(r=>({...r,group:groupNumber(r)}));currentGroup=Number.isInteger(d.currentGroup)?d.currentGroup:(rows.length?maxGroup():1);editingIndex=d.editingIndex??null;extrasOpen=!!d.extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);render()}}catch{}}
+function restoreDraft(){
+  try{
+    let d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+    if(!d){const old=JSON.parse(localStorage.getItem(LEGACY_DRAFT_KEY)||'null');if(old){d={rows:old.rows||[],note:old.note||'',editingIndex:old.editingIndex??null,extrasOpen:!!old.extrasOpen,currentGroup:old.currentGroup||1,lastResult:old.finalValue??null,afterEquals:String(old.expression||'').trim().endsWith('='),inputExpr:''};if(old.stored!==null&&old.stored!==undefined&&old.operator){d.inputExpr=numericString(Number(old.stored))+old.operator+String(old.current??'0')+(old.currentPercent?'%':'');d.afterEquals=false;}else if(old.current!==undefined&&!old.fresh&&!old.expression){d.inputExpr=String(old.current)+(old.currentPercent?'%':'');d.afterEquals=false;}}}
+    if(d){inputExpr=d.inputExpr||'';lastResult=Number.isFinite(d.lastResult)?d.lastResult:null;afterEquals=!!d.afterEquals;note.value=d.note||'';rows=(d.rows||[]).map(r=>({...r,group:groupNumber(r)}));currentGroup=Number.isInteger(d.currentGroup)?d.currentGroup:(rows.length?maxGroup():1);editingIndex=d.editingIndex??null;extrasOpen=!!d.extrasOpen;extras.classList.toggle('show',extrasOpen);moreBtn.classList.toggle('active',extrasOpen);}
+  }catch{}
+}
 restoreDraft();renderSaved();render();
 })();
 </script>
